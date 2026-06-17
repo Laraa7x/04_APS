@@ -1,0 +1,48 @@
+<h1>Risultati Elezione</h1>
+
+{% for dip, candidates in results.items() %}
+
+    <hr>
+
+    <h2>Dipartimento {{ dip }}</h2>
+
+    <h3>
+        Vincitore:
+        {{ winners[dip] }}
+    </h3>
+
+    {% for candidate, votes in candidates.items() %}
+
+        <p>
+            <b>{{ candidate }}</b> :
+            {{ votes }} voti
+        </p>
+
+    {% endfor %}
+
+{% endfor %}
+<hr>
+
+<a href="/ledger">
+    Visualizza registro elettorale
+</a>
+<hr>
+
+<h2>Verifica ricevuta</h2>
+
+<form action="/find" method="POST">
+
+    <input
+        type="text"
+        name="vote_hash"
+        placeholder="Inserisci la ricevuta"
+        size="70"
+    >
+
+    <button type="submit">
+        Cerca
+    </button>
+
+</form>
+
+<hr>

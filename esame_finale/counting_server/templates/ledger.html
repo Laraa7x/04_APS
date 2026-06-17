@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registro Elettorale</title>
+</head>
+
+<body>
+
+<h1>Registro Elettorale Pubblico</h1>
+
+{% for row in rows %}
+
+<hr>
+
+<p><b>Blocco:</b> {{ row[0] }}</p>
+
+<p><b>JTI:</b> {{ row[1] }}</p>
+
+<p><b>Dipartimento:</b> {{ row[2] }}</p>
+
+<p><b>Hash Scheda:</b></p>
+
+<p>{{ row[3] }}</p>
+
+<p><b>Timestamp:</b></p>
+
+<p>{{ row[4] }}</p>
+
+<p><b>Previous Hash:</b></p>
+
+<p>{{ row[5] }}</p>
+
+<p><b>Current Hash:</b></p>
+
+<p>{{ row[6] }}</p>
+
+{% endfor %}
+
+</body>
+</html>

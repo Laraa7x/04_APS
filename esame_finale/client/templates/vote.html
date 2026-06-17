@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Votazione</title>
+</head>
+
+<body>
+
+    <h1>Elezioni Consiglio degli Studenti</h1>
+
+    <h2>Dipartimento: {{ dip }}</h2>
+
+    <form method="POST">
+
+        {% for candidato in candidati %}
+
+            <div>
+                <input
+                    type="radio"
+                    id="{{ candidato }}"
+                    name="candidato"
+                    value="{{ candidato }}"
+                    required
+                >
+
+                <label for="{{ candidato }}">
+                    {{ candidato }}
+                </label>
+            </div>
+
+            <br>
+
+        {% endfor %}
+
+        <button type="submit">
+            Conferma voto
+        </button>
+
+    </form>
+
+</body>
+</html>
